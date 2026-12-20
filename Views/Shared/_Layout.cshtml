@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>@(ViewBag.SeoTitle ?? "Guild Game Hub — Cộng đồng game thủ")</title>
+    <meta name="description" content="@(ViewBag.SeoDescription ?? "Cộng đồng game thủ chia sẻ tin game, chiến thuật, hướng dẫn và tìm đồng đội.")" />
+    @if (ViewBag.CanonicalUrl != null) { <link rel="canonical" href="@ViewBag.CanonicalUrl" /> }
+    else { <meta name="robots" content="noindex, nofollow" /> }
+    <meta property="og:type" content="@(ViewBag.OgType ?? "website")" />
+    <meta property="og:title" content="@(ViewBag.SeoTitle ?? "Guild Game Hub — Cộng đồng game thủ")" />
+    <meta property="og:description" content="@(ViewBag.SeoDescription ?? "Chia sẻ tin game, chiến thuật và tìm đồng đội cùng cộng đồng.")" />
+    <meta property="og:url" content="@ViewBag.CanonicalUrl" />
+    @if (ViewBag.SeoImage != null) { <meta property="og:image" content="@ViewBag.SeoImage" /> }
+    <meta name="twitter:card" content="@(ViewBag.SeoImage != null ? "summary_large_image" : "summary")" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&amp;subset=vietnamese&amp;display=swap" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/site.css")?v=20261216-1" rel="stylesheet" />
+</head>
+<body>
+    @RenderBody()
+    @if (ViewBag.HideAppScript != true) { <script src="@Url.Content("~/Scripts/app.js")?v=20261216-1"></script> }
+</body>
+</html>
+
+
+
+
+
+

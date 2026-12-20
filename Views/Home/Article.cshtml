@@ -1,0 +1,22 @@
+@model GuildHal.Models.Post
+@{ ViewBag.HideAppScript = true; }
+<main class="article-page">
+    <a class="article-back" href="@Url.Action("Index", "Home")">← Về bảng tin</a>
+    <article class="article-detail">
+        <p class="article-category">@Model.Category</p>
+        <h1>@Model.Title</h1>
+        <p class="article-meta">@if (Model.AuthorId.HasValue) { <a class="article-back" href="@Url.RouteUrl("Profile", new { id = Model.AuthorId })">@Model.Author</a> } else { @Model.Author } · @Model.CreatedAt.ToString("dd/MM/yyyy")</p>
+        @if (GuildHal.Controllers.PostsController.IsUploadedMedia(Model.ImageUrl)) {
+            var mediaUrl = Url.Action("Media", "Posts", new { name = Model.ImageUrl.Substring("upload:".Length) });
+            if (Model.ImageUrl.EndsWith(".mp4", StringComparison.Ordinal)) {
+                <video class="article-hero" src="@mediaUrl" controls playsinline preload="metadata" aria-label="Video minh họa"></video>
+            } else {
+                <img class="article-hero" src="@mediaUrl" alt="Ảnh minh họa cho bài viết @Model.Title" />
+            }
+        } else if (!String.IsNullOrWhiteSpace(Model.ImageUrl) && (Model.ImageUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase) || Model.ImageUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase))) {
+            <img class="article-hero" src="@Model.ImageUrl" alt="Ảnh minh họa cho bài viết @Model.Title" />
+        }
+        <div class="article-content">@Model.Body</div>
+        <a class="article-back" href="@Url.Action("Index", "Home")#post-db-@Model.Id">Tham gia thảo luận trên bảng tin →</a>
+    </article>
+</main>

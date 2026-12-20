@@ -29,7 +29,7 @@
 
 ## Phân công 3 thành viên theo mục 2, 3, 4
 
-Hùng phụ trách nhánh tích hợp `main` và làm phần việc riêng trên nhánh `trưởng-nhóm`. Tỷ lệ dưới đây là khối lượng dự kiến. Điền liên kết PR sau khi mỗi thành viên hoàn thành phần việc của mình.
+Hùng phụ trách nhánh tích hợp `Hùng` và làm phần việc riêng trên nhánh `trưởng-nhóm`. Tỷ lệ dưới đây là khối lượng dự kiến. Điền liên kết PR sau khi mỗi thành viên hoàn thành phần việc của mình.
 
 | Người phụ trách | Nhánh | 2. Giao diện | 3. Xử lý client | 4. Xử lý phía server |
 |---|---|---|---|---|
@@ -58,8 +58,8 @@ Hùng phụ trách nhánh tích hợp `main` và làm phần việc riêng trên
 ### Quy ước commit và bằng chứng đóng góp
 
 - Trưởng nhóm phụ trách ghép các thay đổi của `Models/GuildHalContext.cs`, `Migrations/InitialCreate.cs`, `App_Data/CreateDatabase.sql`, `App_Data/UpgradeSecurity.sql` và `GuildHal.csproj`. Hai thành viên đưa phần schema hoặc cấu hình mình thực hiện vào PR để đối chiếu trước khi ghép.
-- Với tệp dùng chung, chỉ stage đoạn mình thực hiện bằng `git add -p -- <đường-dẫn-tệp>` và kiểm tra bằng `git diff --cached`. Nếu tệp mới chưa được Git theo dõi, hãy đưa bản nền dùng chung vào `main` trước hoặc thống nhất người tạo tệp trong PR đầu tiên. Các PR sau cập nhật trên nền đã có để tránh ba nhánh cùng thêm một tệp.
-- Mỗi thành viên tự commit phần mình thực hiện, push bằng tài khoản GitHub riêng và mở PR vào `main`. Trong PR, ghi rõ tệp/hàm thuộc mục **2, 3, 4**, kết quả kiểm tra và liên kết commit. Trưởng nhóm review và kiểm tra build sau khi tích hợp.
+- Với tệp dùng chung, chỉ stage đoạn mình thực hiện bằng `git add -p -- <đường-dẫn-tệp>` và kiểm tra bằng `git diff --cached`. Nếu tệp mới chưa được Git theo dõi, hãy đưa bản nền dùng chung vào `Hùng` trước hoặc thống nhất người tạo tệp trong PR đầu tiên. Các PR sau cập nhật trên nền đã có để tránh ba nhánh cùng thêm một tệp.
+- Mỗi thành viên tự commit phần mình thực hiện, push bằng tài khoản GitHub riêng và mở PR vào `Hùng`. Trong PR, ghi rõ tệp/hàm thuộc mục **2, 3, 4**, kết quả kiểm tra và liên kết commit. Trưởng nhóm review và kiểm tra build sau khi tích hợp.
 
 ## Kịch bản trình bày
 
