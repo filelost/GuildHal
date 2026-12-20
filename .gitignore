@@ -1,0 +1,11 @@
+.vs/
+[Bb]in/
+[Oo]bj/
+packages/
+*.user
+*.suo
+Content/ProfileImages/
+App_Data/PostMedia/
+*.mdf
+*.ldf
+*.bak
