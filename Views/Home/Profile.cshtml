@@ -1,0 +1,76 @@
+@model GuildHal.Models.User
+@{
+    ViewBag.HideAppScript = true;
+    var posts = (IEnumerable<GuildHal.Models.Post>)ViewBag.PublicPosts;
+    var savedPosts = (IEnumerable<GuildHal.Models.Post>)ViewBag.SavedPosts;
+    var isOwner = ViewBag.IsOwner == true;
+    var roleLabel = Model.Role == "Admin" ? "Quản trị viên" : Model.Role == "Moderator" ? "Kiểm duyệt viên" : "Thành viên";
+}
+<main class="profile-page">
+    <a class="article-back" href="@Url.Action("Index", "Home")">← Về bảng tin</a>
+    <header class="profile-card">
+        <div class="profile-cover">
+            @if (isOwner) {
+                <label class="profile-cover-picker" for="coverFile">
+                    <img id="coverPreview" src="@(String.IsNullOrWhiteSpace(Model.CoverUrl) ? null : Model.CoverUrl)" alt="Ảnh bìa của @Model.DisplayName" @(String.IsNullOrWhiteSpace(Model.CoverUrl) ? "hidden" : "") />
+                    <span class="profile-cover-edit" aria-hidden="true">📷 Đổi ảnh bìa</span>
+                    <input class="profile-file-input" id="coverFile" name="coverFile" type="file" accept="image/jpeg,image/png" form="profileForm" aria-label="Chọn ảnh bìa từ thiết bị" aria-describedby="profileImageHelp" />
+                </label>
+            } else if (!String.IsNullOrWhiteSpace(Model.CoverUrl)) { <img src="@Model.CoverUrl" alt="Ảnh bìa của @Model.DisplayName" /> }
+        </div>
+        <div class="profile-identity">
+            @if (isOwner) {
+                <label class="profile-avatar-picker" for="avatarFile">
+                    <img id="avatarPreview" class="profile-avatar-image" src="@(String.IsNullOrWhiteSpace(Model.AvatarUrl) ? null : Model.AvatarUrl)" alt="Ảnh đại diện của @Model.DisplayName" @(String.IsNullOrWhiteSpace(Model.AvatarUrl) ? "hidden" : "") />
+                    <span id="avatarFallback" class="profile-avatar-fallback" aria-hidden="true" @(!String.IsNullOrWhiteSpace(Model.AvatarUrl) ? "hidden" : "")>@Model.DisplayName.Substring(0, 1).ToUpperInvariant()</span>
+                    <span class="profile-avatar-edit" aria-hidden="true">📷</span>
+                    <input class="profile-file-input" id="avatarFile" name="avatarFile" type="file" accept="image/jpeg,image/png" form="profileForm" aria-label="Chọn ảnh đại diện từ thiết bị" aria-describedby="profileImageHelp" />
+                </label>
+            } else if (!String.IsNullOrWhiteSpace(Model.AvatarUrl)) { <img class="profile-photo" src="@Model.AvatarUrl" alt="Ảnh đại diện của @Model.DisplayName" /> }
+            else { <div class="profile-monogram" aria-hidden="true">@Model.DisplayName.Substring(0, 1).ToUpperInvariant()</div> }
+            <div class="profile-intro"><p class="profile-kicker">THÀNH VIÊN GUILD GAME HUB</p><h1>@Model.DisplayName</h1><p class="profile-summary">@roleLabel · Tham gia từ @Model.CreatedAt.ToString("MM/yyyy")</p>
+                <p class="profile-bio">@(String.IsNullOrWhiteSpace(Model.Bio) ? "Chưa có tiểu sử." : Model.Bio)</p>
+                <div class="profile-badges" aria-label="Huy hiệu"><span class="profile-badge">✦ @roleLabel</span>@if (posts.Any()) { <span class="profile-badge">✎ Tác giả cộng đồng</span> }@if (posts.Count() >= 10) { <span class="profile-badge">★ Tác giả tích cực</span> }</div>
+            </div>
+        </div>
+        @if (isOwner) { <p class="profile-image-help" id="profileImageHelp">Chạm vào ảnh đại diện hoặc ảnh bìa để chọn ảnh JPEG/PNG (tối đa 5 MB), sau đó bấm Lưu thay đổi.</p><p id="profileUploadError" class="profile-image-error" role="alert" hidden></p> }
+        <div class="profile-stats" aria-label="Thống kê bài viết công khai">
+            <div><b>@posts.Count()</b><span>Bài đã đăng</span></div><div><b>@ViewBag.ReactionsReceived</b><span>Cảm xúc nhận được</span></div><div><b>@ViewBag.CommentsReceived</b><span>Bình luận nhận được</span></div>
+        </div>
+    </header>
+    @if (isOwner) {
+        <section class="profile-settings" aria-labelledby="settings-title">
+            <h2 id="settings-title">Chỉnh sửa hồ sơ</h2>
+            @if (TempData["ProfileError"] != null) { <p class="profile-message" role="alert">@TempData["ProfileError"]</p> }
+            @if (TempData["ProfileSuccess"] != null) { <p class="profile-message" role="status">@TempData["ProfileSuccess"]</p> }
+            @using (Html.BeginForm("UpdateProfile", "Account", FormMethod.Post, new { enctype = "multipart/form-data", id = "profileForm" })) {
+                @Html.AntiForgeryToken()
+                <div class="profile-fields">
+                    <label for="displayName">Tên hiển thị<input id="displayName" name="displayName" value="@Model.DisplayName" minlength="2" maxlength="80" required /></label>
+                    <label for="bio">Tiểu sử <small>Tối đa 300 ký tự</small><textarea id="bio" name="bio" maxlength="300" rows="3" placeholder="Giới thiệu một chút về bạn và các game yêu thích...">@Model.Bio</textarea></label>
+                </div>
+                <button class="profile-save" type="submit">Lưu thay đổi</button>
+            }
+            <a class="profile-manage-link" href="@Url.Action("Index", "Home")#my-posts">Quản lý bài viết của tôi →</a>
+        </section>
+    }
+    <nav class="profile-section-nav" aria-label="Các mục hồ sơ"><a href="#published-posts">Bài đã đăng</a>@if (isOwner) { <a href="#saved-posts">Bài đã lưu</a> }</nav>
+    <section class="profile-posts" id="published-posts" aria-labelledby="profile-posts-title">
+        <h2 id="profile-posts-title">Bài viết đã xuất bản</h2>
+        @if (!posts.Any()) { <p class="profile-empty">Chưa có bài viết công khai.</p> }
+        @foreach (var post in posts) {
+            <article class="profile-post"><span>@post.Category · @post.CreatedAt.ToString("dd/MM/yyyy")</span><h3><a href="@Url.RouteUrl("Article", new { id = post.Id })">@post.Title</a></h3><p>@(post.Body.Length > 180 ? post.Body.Substring(0, 180) + "…" : post.Body)</p></article>
+        }
+    </section>
+    @if (isOwner) {
+        <section class="profile-posts" id="saved-posts" aria-labelledby="saved-posts-title">
+            <h2 id="saved-posts-title">Bài viết đã lưu <small>Chỉ bạn nhìn thấy</small></h2>
+            @if (!savedPosts.Any()) { <p class="profile-empty">Bạn chưa lưu bài viết công khai nào.</p> }
+            @foreach (var post in savedPosts) {
+                <article class="profile-post"><span>@post.Category · @post.Author</span><h3><a href="@Url.RouteUrl("Article", new { id = post.Id })">@post.Title</a></h3><p>@(post.Body.Length > 180 ? post.Body.Substring(0, 180) + "…" : post.Body)</p></article>
+            }
+            <a class="profile-manage-link" href="@Url.Action("Index", "Home")#saved">Quản lý bài viết đã lưu →</a>
+        </section>
+    }
+</main>
+@if (isOwner) { <script src="@Url.Content("~/Scripts/profile.js")?v=20261213-2" defer></script> }
