@@ -1,4 +1,0 @@
- 
-`Views/Home/Index.cshtml` — vùng `moderationReports` và nút `moreReports`. Trong `Scripts/app.js`, phần HTML sinh ra cho nút cảm xúc, khung bình luận và báo cáo. `Content/site.css` — nhóm CSS tương tác, khung bình luận và báo cáo. `Design/09-Kiem-duyet-mobile.svg`.
-`Scripts/app.js` — `commentMarkup`, `loadComments`, `updateEngagement`, `openReportForm`, `loadReports` và các sự kiện gửi bình luận, chọn cảm xúc, bookmark, gửi báo cáo và ẩn bình luận. Dùng chung hàm gửi yêu cầu với trưởng nhóm.
- `Controllers/PostsController.cs` — chỉ các phương thức `React`, `Bookmark`, `Comment`, `GetComments`, `Report`. Toàn bộ `Controllers/ModerationController.cs`, `Models/Comment.cs`, `Models/Interaction.cs`. Phụ trách các bảng bình luận, cảm xúc, bookmark, báo cáo và cột hạn chế tương tác trong SQL chung.
